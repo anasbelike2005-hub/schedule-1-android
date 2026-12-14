@@ -298,11 +298,12 @@ public class Schedule1UnityActivity extends UnityPlayerActivity {
                     case KeyEvent.KEYCODE_BUTTON_X:      bit = 0x4000; break;
                     case KeyEvent.KEYCODE_BUTTON_Y:      bit = 0x8000; break;
                     case KeyEvent.KEYCODE_BUTTON_L2:
+                    case keyEvent.KEYCODE_w:
+                        gpLTKEY = down? 255: 0;
+                        pushGamepadState();
                         /* Ignore digital L2 if controller exposes analog LTRIGGER/BRAKE so key-vs-axis never desyncs */
                         if (!hasAnalogTrigger(event.getDevice(), MotionEvent.AXIS_LTRIGGER, MotionEvent.AXIS_BRAKE)) {
-                            if (event.getRepeatCount() == 0) {
-                                gpLTKey = down ? 255 : 0;
-                                pushGamepadState();
+                            if (event.getRepeatCount() == 0) {        
                             }
                         }
                         return true;
